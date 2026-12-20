@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt lịch khám – Phòng khám</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12262b;--muted:#5b6f75;--scrub:#0b3b42;--scrub2:#0a7b83;--chart:#f2f6f7;--paper:#fff;--line:#dde7ea;--amber:#9a5700;--amberbg:#fff4de;--red:#b42318;--redbg:#fdecea;--ok:#17703f;--okbg:#e0f4e8;--shadow:0 1px 2px rgba(11,59,66,.06),0 4px 14px rgba(11,59,66,.04);--r:12px;--tint:rgba(10,123,131,.07)}
+@media(prefers-color-scheme:dark){:root{--ink:#e4eff1;--muted:#93aab0;--scrub:#082a30;--scrub2:#2bb0b8;--chart:#0d1a1d;--paper:#14262a;--line:#24383d;--amber:#f2b84b;--amberbg:#3a2d12;--red:#ff8f84;--redbg:#3c1b18;--ok:#7fd69b;--okbg:#15301f;--shadow:0 1px 2px rgba(0,0,0,.4);--tint:rgba(43,176,184,.1)}button.primary,.slot[aria-pressed=true],.dt[aria-pressed=true],.tile.main,.steps li.cur b,.steps li.done b{color:#04252a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--chart);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(10,123,131,.25)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+header{background:var(--scrub);color:#e8f1ee;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:17px;font-weight:600;display:block;line-height:1.2}
+.brand small{opacity:.7;font-size:12.5px}
+.logo{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+.logo svg{width:21px;height:21px;fill:#0a7b83;stroke:#0a7b83;stroke-width:2;stroke-linejoin:round}
+header .who{display:flex;gap:12px;align-items:center;font-size:14px}
+header button{background:transparent;color:#e8f1ee;border-color:rgba(255,255,255,.4)}
+header button:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.tabs{display:flex;gap:6px;padding:0 28px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs[hidden]{display:none}
+.tabs button{all:unset;cursor:pointer;padding:13px 14px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--amber)}
+.tabs button[aria-current=page]{color:var(--scrub2);border-bottom-color:var(--scrub2)}
+main{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:24px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 10px;font-weight:600}
+h3{margin:0 0 6px;font-size:19px}
+input,select,button{font:inherit}
+input,select{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-width:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--scrub2);box-shadow:0 0 0 3px rgba(10,123,131,.18)}
+button{padding:8px 14px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+button:hover{border-color:var(--scrub2)}
+button.primary{background:var(--scrub2);border-color:var(--scrub2);color:#fff;box-shadow:0 1px 2px rgba(10,123,131,.35)}
+button.danger{color:var(--red)}
+button.danger:hover{background:var(--redbg);border-color:transparent}
+button.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:6px 10px}
+button.ghost:hover{color:var(--ink);background:var(--tint)}
+button:disabled{opacity:.5;cursor:not-allowed}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+label input,label select{font-size:15px;color:var(--ink);font-weight:400}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.hint{color:var(--muted);font-size:13.5px;margin:8px 0 0;line-height:1.55}
+.meta{color:var(--muted);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:500;background:var(--chart);border:1px solid var(--line)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.badge.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.badge.warn{background:var(--amberbg);color:var(--amber);border-color:transparent}
+.badge.bad{background:var(--redbg);color:var(--red);border-color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12.5px;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--scrub2);font-weight:500}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--scrub2);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Trang chủ */
+.hero{background:linear-gradient(135deg,var(--scrub) 0%,#0a7b83 100%);color:#fff;border-radius:20px;padding:34px 36px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;right:70px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero span{opacity:.8;font-size:14.5px}
+.hero h1{font-size:32px;margin:4px 0 6px;color:#fff;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.85;max-width:46ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:8px}
+.tile{display:grid;gap:4px;text-align:left;padding:20px;border-radius:16px;box-shadow:var(--shadow)}
+.tile:hover{transform:translateY(-2px)}
+.tile b{font-size:17px;margin-top:8px}
+.tile small{color:var(--muted);font-size:13.5px}
+.tile.main{background:var(--scrub2);border-color:var(--scrub2);color:#fff}
+.tile.main small{color:inherit;opacity:.85}
+.tile.main .ic{background:rgba(255,255,255,.2);color:inherit}
+.next{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.cal{width:62px;text-align:center;border-radius:12px;background:var(--tint);padding:8px 0;line-height:1.2}
+.cal b{display:block;font-size:24px;color:var(--scrub2)}
+.cal small{color:var(--muted);font-size:12.5px}
+.alert{background:var(--amberbg);color:var(--amber);border-radius:var(--r);border-left:4px solid var(--amber);padding:12px 16px;margin-bottom:16px;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* Luồng đặt khám */
+.pagehead{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.pagehead h1{margin-top:2px}
+.pagehead .hint{margin:0}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 20px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:5px 12px 5px 5px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
+.steps li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--chart);font-size:12px}
+.steps li.cur{color:var(--ink);border-color:var(--scrub2);font-weight:500}
+.steps li.cur b{background:var(--scrub2);color:#fff}
+.steps li.done b{background:var(--ok);color:#fff}
+.search{width:100%;margin-bottom:14px;padding:11px 14px;font-size:15px;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cardbtn{text-align:left;padding:16px;border-radius:14px;box-shadow:var(--shadow);display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center}
+.cardbtn:hover{transform:translateY(-1px)}
+.cardbtn .ic{grid-row:1/3}
+.cardbtn b{font-size:15.5px}
+.cardbtn small{color:var(--muted);font-size:13px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mode{grid-template-columns:1fr;gap:6px;padding:20px}
+.mode .ic{grid-row:auto;margin-bottom:6px}
+.mode small{font-size:13.5px;line-height:1.5}
+.khoachip{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+.dt{flex:none;min-width:66px;padding:8px 6px;text-align:center;border-radius:12px;line-height:1.35}
+.dt small{display:block;color:var(--muted);font-size:12.5px}
+.dt b{font-weight:600}
+.dt[aria-pressed=true]{background:var(--scrub2);border-color:var(--scrub2);color:#fff}
+.dt[aria-pressed=true] small{color:inherit;opacity:.85}
+.grp{font-size:14px;margin:12px 0 0;color:var(--muted);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:10px}
+.slot{padding:9px 0;text-align:center;border:1px solid rgba(10,123,131,.45);color:var(--scrub2);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.25}
+.slot small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.slot:hover:not(:disabled){background:var(--tint)}
+.slot[aria-pressed=true]{background:var(--scrub2);color:#fff;box-shadow:0 2px 8px rgba(10,123,131,.35)}
+.slot:disabled{border-color:var(--line);background:rgba(127,160,150,.1);color:var(--muted);text-decoration:line-through}
+.av2{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:21px;flex:none}
+.av2.big{width:84px;height:84px;font-size:32px}
+.doccard{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;margin-bottom:12px;padding:16px}
+.doccard b{font-size:16px}
+.doccard .btns,.appt .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.profile{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:start}
+.profile h2{margin:0 0 2px}
+.ticket{border:1px dashed var(--line);box-shadow:none;max-width:520px;margin-left:auto;margin-right:auto}
+.ticket h3::before{content:"Phòng khám đa khoa";display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.okmark{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:8px auto 14px}
+.okmark svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.center{text-align:center}
+
+/* Lịch của tôi */
+.appt{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;border-left:4px solid var(--scrub2)}
+.appt.done{border-left-color:var(--ok)}
+.appt.off{border-left-color:var(--line);opacity:.8}
+dialog{border:0;border-radius:16px;padding:0;width:min(440px,94vw);max-height:94vh;box-shadow:0 20px 60px rgba(8,30,34,.35);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(8,30,34,.55);backdrop-filter:blur(2px)}
+dialog form{padding:26px;display:grid;gap:12px}
+.receipt{border:1px dashed var(--line);border-radius:12px;padding:16px 18px}
+.receipt h3::before{content:"Phòng khám đa khoa";display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:2px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 16px;margin:8px 0 0}
+dt,dd{padding:8px 0;border-bottom:1px dashed var(--line);margin:0}
+dt{color:var(--muted)} dd{text-align:right}
+.total{font-size:19px;font-weight:600;border-bottom:0;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:6px;flex-wrap:wrap}
+.qr{display:block;width:100%;max-width:250px;margin:0 auto;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line)}
+.auth{max-width:440px;margin:44px auto 0;padding:28px}
+.auth .logo{background:var(--scrub);margin-bottom:14px}
+.auth .logo svg{fill:#fff;stroke:#fff}
+.auth h1{font-size:21px;margin-bottom:4px}
+.switch{display:flex;gap:4px;margin:16px 0 14px;padding:4px;background:var(--chart);border:1px solid var(--line);border-radius:10px}
+.switch button{flex:1;border:0;background:transparent}
+.switch button[aria-pressed=true]{background:var(--scrub2);color:#fff;box-shadow:0 1px 3px rgba(10,123,131,.4)}
+#toast{position:fixed;bottom:22px;right:22px;padding:12px 16px;border-radius:10px;background:var(--scrub2);color:#fff;max-width:380px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:99;box-shadow:0 8px 28px rgba(8,30,34,.3)}
+#toast.show{opacity:1;transform:none}
+#toast.bad{background:#b3261e}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.appt,.next{grid-template-columns:1fr}.appt .btns{justify-content:flex-start}header,.tabs{padding-left:16px;padding-right:16px}.hero{padding:24px 22px}.hero h1{font-size:26px}.doccard{grid-template-columns:56px 1fr}.doccard .btns{grid-column:1/-1;justify-content:flex-start}.profile{grid-template-columns:1fr}.steps li{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><div><b>Phòng khám đa khoa</b><small>Cổng bệnh nhân</small></div></div><div class="who" id="who"></div></header>
+<nav class="tabs" id="tabs" aria-label="Chức năng" hidden></nav>
+<main id="view" aria-live="polite"></main>
+<div id="toast" role="status"></div>
+<script>
+// Nếu mở file trực tiếp (không qua server), đổi thành 'http://localhost:3000'
+const API = '';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const view = $('#view');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const enc = encodeURIComponent;
+const money = n => Number(n || 0).toLocaleString('vi-VN') + ' đ';
+const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => iso(new Date());
+const gio = s => String(s || '').slice(0, 16).replace('T', ' ');
+const fmtNgay = s => new Date(s + 'T00:00').toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+const statusBadge = s => `<span class="badge ${s === 'đã khám' || s === 'đã thanh toán' ? 'ok' : s === 'đã hủy' ? 'bad' : 'warn'}">${esc(s)}</span>`;
+const chuCai = n => (String(n || '').trim().split(/\s+/).pop() || '?')[0].toUpperCase();
+const avColor = n => `hsl(${[...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 360} 42% 34%)`;
+const bo = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
+
+// Biểu tượng
+const IC = {
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  ear: '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+  steth: '<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  calplus: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/>',
+  calcheck: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const khoaIcon = name => {
+  const n = bo(name), w = x => new RegExp('(^|\\s)' + x + '(\\s|$)').test(n);
+  return svg(w('tim') ? 'heart' : w('nhi') ? 'smile' : w('mat') ? 'eye' : w('da') ? 'drop' : w('tai') ? 'ear' : (w('noi') || n.includes('tong quat')) ? 'steth' : 'plus');
+};
+
+let TOKEN = sessionStorage.getItem('bnToken'), TEN = sessionStorage.getItem('bnTen');
+async function call(path, method = 'GET', body, auth = true) {
+  const r = await fetch(API + '/api' + path, { method, headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: 'Bearer ' + TOKEN } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && auth) { logout(false); throw new Error(d.error || 'Phiên đăng nhập đã hết hạn.'); }
+  if (!r.ok) throw new Error(d.error || 'Có lỗi xảy ra.');
+  return d;
+}
+let tt;
+function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => t.className = '', 3800); }
+const safe = fn => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
+function dialog(html, onSubmit) {
+  const d = document.createElement('dialog');
+  d.innerHTML = `<form method="dialog">${html}</form>`;
+  document.body.appendChild(d);
+  d.addEventListener('close', () => d.remove());
+  $('form', d).addEventListener('submit', safe(async e => {
+    if (e.submitter && e.submitter.value === 'cancel') return;
+    e.preventDefault(); if (onSubmit) await onSubmit(d); d.close();
+  }));
+  d.showModal();
+}
+
+// ---- Đăng nhập / đăng ký ----
+function authView(mode = 'login') {
+  $('#tabs').hidden = true; $('#who').innerHTML = '';
+  const reg = mode === 'reg';
+  view.innerHTML = `<div class="panel auth"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+    <h1>${reg ? 'Tạo tài khoản bệnh nhân' : 'Chào mừng bạn trở lại'}</h1><p class="hint" style="margin:0">${reg ? 'Một lần đăng ký, đặt lịch khám và xem hồ sơ bất cứ lúc nào.' : 'Đăng nhập để đặt lịch khám và xem hóa đơn.'}</p>
+    <div class="switch"><button id="m1" aria-pressed="${!reg}">Đăng nhập</button><button id="m2" aria-pressed="${reg}">Tạo tài khoản</button></div>
+    <form id="f" style="display:grid;gap:12px">
+      ${reg ? `<label>Họ tên<input name="hoten" required></label>
+      <div class="grid2"><label>Ngày sinh<input name="ngaysinh" type="date" max="${today()}" required></label>
+      <label>Giới tính<select name="gioitinh"><option>Nam</option><option>Nữ</option><option>Khác</option></select></label></div>
+      <div class="grid2"><label>Số điện thoại<input name="sdt" inputmode="tel"></label><label>Địa chỉ<input name="diachi"></label></div>` : ''}
+      <label>Tên đăng nhập<input name="tendangnhap" autocomplete="username" required></label>
+      <label>Mật khẩu${reg ? ' (tối thiểu 6 ký tự)' : ''}<input name="matkhau" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></label>
+      <button class="primary">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button></form>
+      <p class="hint">Nhân viên phòng khám đăng nhập tại <a href="index.html">trang quản trị</a>.</p></div>`;
+  $('#m1').onclick = () => authView('login'); $('#m2').onclick = () => authView('reg');
+  $('#f').onsubmit = safe(async e => {
+    e.preventDefault();
+    const d = await call(reg ? '/auth/dangky' : '/auth/dangnhap', 'POST', Object.fromEntries(new FormData(e.target)), false);
+    TOKEN = d.token; TEN = d.ten; sessionStorage.setItem('bnToken', TOKEN); sessionStorage.setItem('bnTen', TEN);
+    toast(reg ? 'Đã tạo tài khoản.' : 'Đăng nhập thành công.');
+    if (location.hash === '#home') start(); else location.hash = 'home';
+  });
+}
+function logout(callApi = true) {
+  if (callApi && TOKEN) fetch(API + '/api/auth/dangxuat', { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN } });
+  sessionStorage.removeItem('bnToken'); sessionStorage.removeItem('bnTen'); TOKEN = TEN = null; authView();
+}
+
+// ---- Trang chủ: "Bạn muốn khám gì?" ----
+async function vHome() {
+  const lk = await call('/me/lichkham');
+  const next = lk.filter(l => l.trangthai === 'đã đặt' && l.ngaygio.slice(0, 10) >= today()).sort((a, b) => a.ngaygio.localeCompare(b.ngaygio))[0];
+  const cho = lk.filter(l => l.hoadon_id && l.trangthaithanhtoan === 'chưa thanh toán').length;
+  const nd = next && new Date(next.ngaygio.slice(0, 10) + 'T00:00');
+  view.innerHTML = `<section class="hero"><span>Xin chào, ${esc(TEN)}</span><h1>Bạn muốn khám gì?</h1><p>Chọn chuyên khoa, giờ hẹn hoặc bác sĩ phù hợp. Đặt lịch trong vài bước, không cần xếp hàng.</p></section>
+    ${cho ? `<div class="alert"><span>Bạn có ${cho} hóa đơn đang chờ thanh toán.</span><button data-go="lich">Xem hóa đơn</button></div>` : ''}
+    <div class="tiles">
+      <button class="tile main" data-go="dat"><span class="ic">${svg('calplus')}</span><b>Đặt lịch khám</b><small>Chọn chuyên khoa, giờ khám hoặc bác sĩ.</small></button>
+      <button class="tile" data-go="lich"><span class="ic">${svg('calcheck')}</span><b>Lịch khám và hóa đơn</b><small>Xem, hủy lịch và thanh toán viện phí.</small></button>
+      <button class="tile" data-go="hoso"><span class="ic">${svg('file')}</span><b>Hồ sơ sức khỏe</b><small>Thông tin cá nhân và lịch sử khám bệnh.</small></button></div>
+    <h2>Lịch hẹn sắp tới</h2>
+    ${next ? `<div class="panel next"><div class="cal"><b>${String(nd.getDate()).padStart(2, '0')}</b><small>Th ${nd.getMonth() + 1}</small></div>
+      <div><b>${next.ngaygio.slice(11, 16)} · ${esc(next.bacsi)}</b><div class="meta">Khoa ${esc(next.chuyenkhoa)} · ${esc(fmtNgay(next.ngaygio.slice(0, 10)))}</div></div>${statusBadge(next.trangthai)}</div>
+      <p class="hint" style="margin-top:0">Vui lòng đến trước giờ hẹn 15 phút và mang theo giấy tờ tùy thân.</p>`
+      : '<div class="panel"><p class="hint" style="margin:0">Bạn chưa có lịch hẹn nào sắp tới. Chọn “Đặt lịch khám” để bắt đầu.</p></div>'}`;
+  view.onclick = e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; };
+}
+
+// ---- Đặt lịch khám: chuyên khoa → hình thức → bác sĩ & giờ → xác nhận ----
+let B, H, KHOA;
+const STEPS = ['Chuyên khoa', 'Hình thức khám', 'Bác sĩ và giờ', 'Xác nhận'];
+const stepIdx = { khoa: 0, mode: 1, gio: 2, auto: 2, bs: 2, hoso: 2, xacnhan: 3, xong: 4 };
+const stepper = () => { const si = stepIdx[B.step]; return `<ol class="steps">${STEPS.map((t, i) => `<li class="${i < si ? 'done' : i === si ? 'cur' : ''}"><b>${i < si ? '✓' : i + 1}</b>${t}</li>`).join('')}</ol>`; };
+const head = (title, sub) => `<div class="pagehead"><button class="ghost" id="back" aria-label="Quay lại">← Quay lại</button><div><h1>${title}</h1>${sub ? `<p class="hint">${sub}</p>` : ''}</div></div>${stepper()}`;
+function datStart() { B = { step: 'khoa' }; H = []; renderDat(); }
+function go(step, patch = {}) { H.push(B); B = { ...B, ...patch, step }; renderDat(); }
+function back() { if (H.length) { B = H.pop(); renderDat(); } else location.hash = 'home'; }
+const renderDat = safe(async () => {
+  view.onclick = null;
+  await ({ khoa: stKhoa, mode: stMode, gio: stGio, auto: stAuto, bs: stBs, hoso: stHoso, xacnhan: stXacNhan, xong: stXong })[B.step]();
+  const b = $('#back'); if (b) b.onclick = back;
+  window.scrollTo(0, 0);
+});
+
+async function stKhoa() {
+  KHOA = await call('/me/chuyenkhoa');
+  view.innerHTML = head('Bạn muốn khám chuyên khoa nào?', 'Chọn khoa phù hợp với triệu chứng của bạn.')
+    + `<input id="kq" class="search" type="search" placeholder="Tìm chuyên khoa, ví dụ: Nhi, Tim mạch…" aria-label="Tìm chuyên khoa"><div class="cards" id="kg"></div>`;
+  const draw = () => {
+    const t = bo($('#kq').value);
+    const l = KHOA.filter(k => bo(k.ten).includes(t));
+    $('#kg').innerHTML = l.map(k => `<button class="cardbtn" data-k="${esc(k.ten)}"><span class="ic">${khoaIcon(k.ten)}</span><b>${esc(k.ten)}</b><small>${k.so_bacsi} bác sĩ</small></button>`).join('')
+      || '<p class="hint">Không tìm thấy chuyên khoa phù hợp.</p>';
+  };
+  draw(); $('#kq').oninput = draw;
+  $('#kg').onclick = e => { const b = e.target.closest('[data-k]'); if (b) go('mode', { khoa: b.dataset.k }); };
+}
+
+function stMode() {
+  const k = KHOA.find(x => x.ten === B.khoa);
+  view.innerHTML = head('Bạn muốn khám theo cách nào?', 'Bạn có thể đổi cách khám bất cứ lúc nào bằng nút Quay lại.')
+    + `<div class="khoachip"><span class="ic">${khoaIcon(B.khoa)}</span><div><b>Khoa ${esc(B.khoa)}</b><div class="meta">${k ? k.so_bacsi : 0} bác sĩ đang nhận khám</div></div></div>
+    <div class="modes">
+      <button class="cardbtn mode" data-m="gio"><span class="ic">${svg('clock')}</span><b>Khám theo giờ hẹn</b><small>Chọn ngày và giờ bạn rảnh, xem những bác sĩ còn lịch đúng giờ đó rồi chọn người bạn muốn.</small></button>
+      <button class="cardbtn mode" data-m="bs"><span class="ic">${svg('user')}</span><b>Khám theo bác sĩ</b><small>Xem thông tin từng bác sĩ trong khoa, chọn người bạn tin tưởng rồi chọn giờ khám.</small></button>
+      <button class="cardbtn mode" data-m="auto"><span class="ic">${svg('zap')}</span><b>Khám theo chuyên khoa</b><small>Chỉ cần chọn ngày giờ, phòng khám tự xếp bác sĩ ít lịch nhất trong khoa.</small></button></div>`;
+  $$('.mode').forEach(b => b.onclick = () => go(b.dataset.m, { ngay: today(), gio: null, doc: null, auto: false }));
+}
+
+// Bộ chọn ngày + giờ dùng chung. query: "chuyenkhoa=..." hoặc "bacsi_id=..."
+async function slotPanel(el, query, multi, onPick) {
+  const ngayList = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return { v: iso(d), t: i === 0 ? 'Hôm nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()], n: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` }; });
+  el.innerHTML = `<div class="dates" id="dates" role="group" aria-label="Chọn ngày">${ngayList.map(x => `<button class="dt" data-v="${x.v}" aria-pressed="${x.v === B.ngay}"><small>${x.t}</small><b>${x.n}</b></button>`).join('')}</div><div id="sl"></div>`;
+  const load = safe(async () => {
+    const d = await call(`/me/lich-trong?${query}&ngay=${B.ngay}`);
+    const sec = (t, a, b) => {
+      const l = d.slots.filter(s => s.gio >= a && s.gio < b);
+      return l.length ? `<h3 class="grp">${t}</h3><div class="slots">${l.map(s => `<button class="slot" data-g="${s.gio}" aria-pressed="${B.gio === s.gio}" ${s.bacsi_ids.length ? '' : 'disabled'}>${s.gio}${multi && s.bacsi_ids.length ? `<small>${s.bacsi_ids.length} bác sĩ</small>` : ''}</button>`).join('')}</div>` : '';
+    };
+    const kin = !d.slots.some(s => s.bacsi_ids.length);
+    $('#sl').innerHTML = sec('Buổi sáng', '00:00', '12:00') + sec('Buổi chiều', '12:00', '24:00')
+      + (kin ? '<p class="hint">Ngày này đã hết giờ trống. Vui lòng chọn ngày khác.</p>' : '<p class="hint">Mỗi ca 30 phút. Giờ gạch ngang là đã có người đặt.</p>');
+    $('#sl').onclick = e => {
+      const b = e.target.closest('.slot'); if (!b || b.disabled) return;
+      $$('.slot', el).forEach(x => x.setAttribute('aria-pressed', x === b));
+      B.gio = b.dataset.g; onPick(B.gio, d);
+    };
+  });
+  $('#dates').onclick = e => {
+    const b = e.target.closest('.dt'); if (!b) return;
+    B.ngay = b.dataset.v; B.gio = null;
+    $$('.dt', el).forEach(x => x.setAttribute('aria-pressed', x === b));
+    onPick(null); load();
+  };
+  await load();
+}
+
+const docMeta = d => `${esc(d.hocvi || 'Bác sĩ')}${d.kinhnghiem ? ' · ' + d.kinhnghiem + ' năm kinh nghiệm' : ''}`;
+const docCard = (d, act) => `<div class="panel doccard"><span class="av2" style="background:${avColor(d.hoten)}">${esc(chuCai(d.hoten))}</span>
+  <div><b>${esc(d.hoten)}</b><div class="meta">${docMeta(d)}</div><div class="chips"><span class="chip">Khoa ${esc(d.chuyenkhoa)}</span><span class="chip">Phí khám ${money(d.phikham)}</span></div></div><div class="btns">${act}</div></div>`;
+const docInfo = d => `<h3>${esc(d.hoten)}</h3><div class="meta">${docMeta(d)}</div><div class="chips"><span class="chip">Khoa ${esc(d.chuyenkhoa)}</span><span class="chip">Phí khám ${money(d.phikham)}</span></div>
+  <p class="hint">${esc(d.gioithieu || 'Bác sĩ chưa cập nhật phần giới thiệu.')}</p><div class="foot"><button class="primary" value="cancel">Đóng</button></div>`;
+
+// Khám theo giờ hẹn: chọn giờ → xem bác sĩ còn lịch giờ đó
+async function stGio() {
+  view.innerHTML = head('Khám theo giờ hẹn', `Khoa ${esc(B.khoa)}. Chọn ngày và giờ, sau đó chọn bác sĩ còn lịch.`) + `<div class="panel"><div id="sp"></div></div><div id="pick"></div>`;
+  await slotPanel($('#sp'), `chuyenkhoa=${enc(B.khoa)}`, true, (g, d) => {
+    const out = $('#pick');
+    if (!g) { out.innerHTML = ''; return; }
+    const ids = d.slots.find(s => s.gio === g).bacsi_ids, list = d.bacsi.filter(x => ids.includes(x.id));
+    out.innerHTML = `<h2>Bác sĩ còn lịch lúc ${g}</h2>` + list.map(x => docCard(x, `<button data-i="${x.id}">Thông tin</button><button class="primary" data-c="${x.id}">Chọn bác sĩ</button>`)).join('');
+    out.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const doc = list.find(x => String(x.id) === (b.dataset.i || b.dataset.c));
+      if (b.dataset.i) dialog(docInfo(doc));
+      if (b.dataset.c) go('xacnhan', { doc });
+    };
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+// Khám theo chuyên khoa: chọn giờ, hệ thống tự xếp bác sĩ ít lịch nhất trong ngày
+async function stAuto() {
+  view.innerHTML = head('Khám theo chuyên khoa', `Khoa ${esc(B.khoa)}. Chọn ngày và giờ, phòng khám sẽ xếp bác sĩ giúp bạn.`) + `<div class="panel"><div id="sp"></div></div>`;
+  await slotPanel($('#sp'), `chuyenkhoa=${enc(B.khoa)}`, true, (g, d) => {
+    if (!g) return;
+    const ids = d.slots.find(s => s.gio === g).bacsi_ids;
+    const cand = d.bacsi.filter(x => ids.includes(x.id)).sort((a, b) => (d.so_lich[a.id] || 0) - (d.so_lich[b.id] || 0));
+    go('xacnhan', { doc: cand[0], auto: true });
+  });
+}
+
+// Khám theo bác sĩ: danh sách → hồ sơ bác sĩ → chọn giờ
+async function stBs() {
+  const docs = await call('/me/bacsi?chuyenkhoa=' + enc(B.khoa));
+  view.innerHTML = head('Chọn bác sĩ', `Khoa ${esc(B.khoa)} có ${docs.length} bác sĩ.`)
+    + (docs.map(x => docCard(x, `<button class="primary" data-id="${x.id}">Xem thông tin và đặt lịch</button>`)).join('') || '<p class="hint">Khoa này chưa có bác sĩ.</p>');
+  view.onclick = e => { const b = e.target.closest('[data-id]'); if (b) go('hoso', { doc: docs.find(x => String(x.id) === b.dataset.id), ngay: today(), gio: null }); };
+}
+async function stHoso() {
+  const d = B.doc;
+  view.innerHTML = head('Thông tin bác sĩ')
+    + `<div class="panel profile"><span class="av2 big" style="background:${avColor(d.hoten)}">${esc(chuCai(d.hoten))}</span>
+      <div><h2>${esc(d.hoten)}</h2><div class="meta">${docMeta(d)}</div><div class="chips"><span class="chip">Khoa ${esc(d.chuyenkhoa)}</span><span class="chip">Phí khám ${money(d.phikham)}</span></div>
+      <p class="hint">${esc(d.gioithieu || 'Bác sĩ chưa cập nhật phần giới thiệu.')}</p></div></div>
+    <h2 style="margin-top:4px">Chọn ngày và giờ khám</h2><div class="panel"><div id="sp"></div></div>`;
+  await slotPanel($('#sp'), `bacsi_id=${d.id}`, false, g => { if (g) go('xacnhan'); });
+}
+
+function stXacNhan() {
+  const d = B.doc;
+  view.innerHTML = head('Xác nhận đặt lịch', 'Kiểm tra thông tin trước khi xác nhận.')
+    + `<div class="panel ticket"><h3>Phiếu hẹn khám</h3><dl>
+      <dt>Chuyên khoa</dt><dd>${esc(d.chuyenkhoa)}</dd>
+      <dt>Bác sĩ</dt><dd>${esc(d.hoten)}${B.auto ? '<div class="meta">Phòng khám xếp giúp bạn</div>' : ''}</dd>
+      <dt>Ngày khám</dt><dd>${esc(fmtNgay(B.ngay))}</dd><dt>Giờ khám</dt><dd>${B.gio} (ca 30 phút)</dd>
+      <dt class="total">Phí khám dự kiến</dt><dd class="total">${money(d.phikham)}</dd></dl></div>
+    <p class="hint center">Bạn thanh toán sau khi khám, tại mục “Lịch khám và hóa đơn”. Có thể hủy lịch bất cứ lúc nào trước giờ khám.</p>
+    <div class="foot" style="justify-content:center;margin-top:14px"><button id="ok" class="primary" style="padding:11px 28px;font-size:15px">Xác nhận đặt lịch</button></div>`;
+  $('#ok').onclick = async () => {
+    const b = $('#ok'); b.disabled = true;
+    try {
+      const r = await call('/me/lichkham', 'POST', { bacsi_id: d.id, ngaygio: `${B.ngay} ${B.gio}:00` });
+      go('xong', { id: r.id });
+    } catch (e) { b.disabled = false; toast(e.message + ' Vui lòng chọn lại giờ khác.', true); }
+  };
+}
+
+function stXong() {
+  const d = B.doc;
+  view.innerHTML = `<div class="center"><div class="okmark">${svg('check')}</div><h1>Đặt lịch thành công</h1><p class="hint" style="margin:0 0 18px">Phòng khám đã nhận lịch của bạn. Vui lòng đến trước giờ hẹn 15 phút.</p></div>
+    <div class="panel ticket"><h3>Phiếu hẹn khám #${B.id}</h3><dl>
+      <dt>Bác sĩ</dt><dd>${esc(d.hoten)}</dd><dt>Chuyên khoa</dt><dd>${esc(d.chuyenkhoa)}</dd>
+      <dt>Ngày khám</dt><dd>${esc(fmtNgay(B.ngay))}</dd><dt>Giờ khám</dt><dd>${B.gio}</dd></dl></div>
+    <div class="foot" style="justify-content:center;margin-top:14px"><button id="more">Đặt thêm lịch</button><button class="primary" id="mine">Xem lịch của tôi</button></div>`;
+  $('#more').onclick = datStart; $('#mine').onclick = () => location.hash = 'lich';
+}
+
+// ---- Thanh toán bằng mã QR ngân hàng ----
+// Bệnh nhân quét mã bằng app ngân hàng bất kỳ. Server nhận tiền qua webhook rồi đổi hóa đơn thành "đã thanh toán";
+// hộp thoại này hỏi trạng thái mỗi 3 giây và tự báo thành công.
+async function payDialog(l, reload) {
+  const p = await call(`/me/hoadon/${l.hoadon_id}/qr`);
+  if (p.paid) { toast('Hóa đơn này đã được thanh toán.'); return reload(); }
+  const d = document.createElement('dialog');
+  d.innerHTML = `<form method="dialog"><h3>Thanh toán hóa đơn #${l.hoadon_id}</h3>
+    <img class="qr" src="${esc(p.url)}" alt="Mã QR thanh toán hóa đơn ${l.hoadon_id}">
+    <p class="hint center" style="margin:0">Mở app ngân hàng, chọn <b>Quét mã QR</b>, kiểm tra thông tin rồi xác nhận chuyển tiền. Vui lòng không sửa nội dung chuyển khoản.</p>
+    <div class="receipt"><dl style="margin:0">
+      <dt>Ngân hàng</dt><dd>${esc(p.bank)}</dd>
+      <dt>Số tài khoản</dt><dd>${esc(p.account)}</dd>
+      ${p.name ? `<dt>Chủ tài khoản</dt><dd>${esc(p.name)}</dd>` : ''}
+      <dt>Nội dung</dt><dd><b>${esc(p.content)}</b></dd>
+      <dt class="total">Số tiền</dt><dd class="total">${money(p.amount)}</dd></dl></div>
+    <p class="center" id="ps" style="margin:4px 0">${statusBadge('đang chờ thanh toán')}</p>
+    <div class="foot"><button value="cancel">Đóng</button>${p.demo ? '<button type="button" class="primary" id="fake">Giả lập đã chuyển tiền (demo)</button>' : ''}</div></form>`;
+  document.body.appendChild(d);
+  const timer = setInterval(async () => {
+    try {
+      const s = await call(`/me/hoadon/${l.hoadon_id}/trangthai`);
+      if (!s.paid) return;
+      clearInterval(timer);
+      $('#ps', d).innerHTML = statusBadge('đã thanh toán');
+      toast('Thanh toán thành công. Cảm ơn bạn!');
+      setTimeout(() => { d.close(); reload(); }, 1500);
+    } catch (e) { /* lỗi mạng tạm thời: thử lại ở lần hỏi sau */ }
+  }, 3000);
+  d.addEventListener('close', () => { clearInterval(timer); d.remove(); });
+  const fake = $('#fake', d);
+  if (fake) fake.onclick = safe(async () => { await call(`/me/hoadon/${l.hoadon_id}/thanhtoan`, 'POST'); });
+  d.showModal();
+}
+
+// ---- Lịch của tôi + thanh toán ----
+async function vLich() {
+  const lk = await call('/me/lichkham');
+  const cho = lk.filter(l => l.hoadon_id && l.trangthaithanhtoan === 'chưa thanh toán');
+  const sapToi = lk.filter(l => l.trangthai === 'đã đặt').sort((a, b) => a.ngaygio.localeCompare(b.ngaygio));
+  const daQua = lk.filter(l => l.trangthai !== 'đã đặt');
+  const item = l => `<div class="panel appt ${l.trangthai === 'đã khám' ? 'done' : l.trangthai === 'đã hủy' ? 'off' : ''}"><div><b>${gio(l.ngaygio)}</b> · ${esc(l.bacsi)} <span class="meta">(Khoa ${esc(l.chuyenkhoa)})</span><div style="margin-top:6px">${statusBadge(l.trangthai)}
+      ${l.hoadon_id ? ` Hóa đơn ${money(l.tongtien)} ${statusBadge(l.trangthaithanhtoan)}` : l.trangthai === 'đã khám' ? ' <span class="meta">Đang chờ phòng khám lập hóa đơn</span>' : ''}</div></div>
+      <div class="btns">${l.trangthai === 'đã đặt' ? `<button class="danger" data-h="${l.id}">Hủy lịch</button>` : ''}
+      ${l.hoadon_id ? `<button class="${l.trangthaithanhtoan === 'chưa thanh toán' ? 'primary' : ''}" data-p="${l.id}">${l.trangthaithanhtoan === 'chưa thanh toán' ? 'Thanh toán' : 'Xem hóa đơn'}</button>` : ''}</div></div>`;
+  view.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h1 style="margin:0">Lịch khám của tôi</h1><button class="primary" data-go="dat">Đặt lịch mới</button></div>
+    ${cho.length ? `<div class="alert">Bạn có ${cho.length} hóa đơn đang chờ thanh toán.</div>` : ''}
+    <h2 style="margin-top:8px">Sắp tới</h2>${sapToi.map(item).join('') || '<div class="panel"><p class="hint" style="margin:0">Bạn chưa có lịch khám nào sắp tới.</p></div>'}
+    ${daQua.length ? `<h2>Đã khám hoặc đã hủy</h2>${daQua.map(item).join('')}` : ''}`;
+  view.onclick = safe(async e => {
+    const g = e.target.closest('[data-go]'); if (g) { location.hash = g.dataset.go; return; }
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.h && confirm('Hủy lịch khám này?')) { await call(`/me/lichkham/${b.dataset.h}/huy`, 'PUT'); toast('Đã hủy lịch.'); vLich(); }
+    if (b.dataset.p) {
+      const l = lk.find(x => x.id == b.dataset.p);
+      if (l.trangthaithanhtoan === 'chưa thanh toán') return payDialog(l, vLich);
+      dialog(`<div class="receipt"><h3>Hóa đơn viện phí #${l.hoadon_id}</h3><p class="hint" style="margin:0">${gio(l.ngaygio)} · ${esc(l.bacsi)}</p>
+        <dl><dt>Phí khám</dt><dd>${money(l.phikham)}</dd><dt>Tiền thuốc</dt><dd>${money(l.tienthuoc)}</dd><dt class="total">Tổng tiền</dt><dd class="total">${money(l.tongtien)}</dd></dl></div>
+        <p>${statusBadge('đã thanh toán')}</p><div class="foot"><button class="primary" value="cancel">Đóng</button></div>`);
+    }
+  });
+}
+
+// ---- Hồ sơ khám ----
+async function vHoSo() {
+  const [me, ba] = await Promise.all([call('/me'), call('/me/benhan')]);
+  view.innerHTML = `<h1>Hồ sơ của tôi</h1>
+    <div class="panel" style="display:flex;gap:16px;align-items:center"><span class="av2" style="background:${avColor(me.hoten)}">${esc(chuCai(me.hoten))}</span>
+      <div><b style="font-size:17px">${esc(me.hoten)}</b><div class="hint" style="margin:2px 0 0">${esc(me.gioitinh)} · sinh ${esc(me.ngaysinh)} · ${esc(me.sdt || 'chưa có số điện thoại')} · ${esc(me.diachi || 'chưa có địa chỉ')}</div></div></div>
+    <h2>Lịch sử khám bệnh</h2>
+    ${ba.map(b => `<div class="panel"><b>${esc(b.chuandoan || 'Chưa có chẩn đoán')}</b> <span class="badge">${b.benhan_goc_id ? 'Tái khám' : 'Khám mới'}</span>
+      <div class="hint">${esc(b.ngaykham)}${b.ghichu ? ' · ' + esc(b.ghichu) : ''}</div></div>`).join('') || '<div class="panel"><p class="hint" style="margin:0">Chưa có bệnh án nào.</p></div>'}`;
+}
+
+// ---- Điều hướng ----
+const routes = { home: ['Trang chủ', vHome], dat: ['Đặt lịch khám', datStart], lich: ['Lịch khám và hóa đơn', vLich], hoso: ['Hồ sơ', vHoSo] };
+function start() {
+  if (!TOKEN) return authView();
+  $('#who').innerHTML = `<span>Xin chào, <b>${esc(TEN)}</b></span><button id="out">Đăng xuất</button>`;
+  $('#out').onclick = () => logout();
+  $('#tabs').hidden = false;
+  $('#tabs').innerHTML = Object.entries(routes).map(([k, [t]]) => `<button data-r="${k}">${t}</button>`).join('');
+  route();
+}
+function route() {
+  if (!TOKEN) return;
+  const r = location.hash.slice(1) in routes ? location.hash.slice(1) : 'home';
+  $$('#tabs button').forEach(b => b.dataset.r === r ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  view.onclick = null;
+  safe(() => routes[r][1]())();
+}
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (location.hash.slice(1) === b.dataset.r) route(); else location.hash = b.dataset.r; };
+addEventListener('hashchange', route);
+start();
+</script>
+</body>
+</html>
