@@ -5,79 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quản lý phòng khám</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1b2421;--muted:#5d6b66;--scrub:#1f4d45;--scrub2:#2d6a5f;--chart:#eef3f0;--paper:#fff;--line:#d5e0db;--amber:#b86e00;--amberbg:#fff3d6;--red:#b3261e;--redbg:#fde8e6;--ok:#1d6b3a;--okbg:#dcf1e3}
-@media(prefers-color-scheme:dark){:root{--ink:#e6efed;--muted:#9bb0aa;--scrub:#0f2f2a;--scrub2:#2d8a7a;--chart:#111a18;--paper:#1a2624;--line:#2b3b38;--amber:#f0b44a;--amberbg:#3a2d10;--red:#ff8a7d;--redbg:#3d1a17;--ok:#7fd69b;--okbg:#17321f}}
+:root{--ink:#10252a;--muted:#5a6f75;--side:#0b3b42;--brand:#0a7b83;--brand-d:#07636a;--bg:#f3f6f7;--paper:#fff;--line:#e0e8ea;--amber:#8f5200;--amberbg:#fff4de;--red:#b42318;--redbg:#fdecea;--ok:#17703f;--okbg:#e0f4e8;--tint:rgba(10,123,131,.06);--sh:0 1px 2px rgba(11,59,66,.06),0 6px 18px rgba(11,59,66,.05)}
+@media(prefers-color-scheme:dark){:root{--ink:#e4eff1;--muted:#98b0b6;--side:#071f24;--brand:#2bb0b8;--brand-d:#4cc3ca;--bg:#0c181b;--paper:#14262a;--line:#25393e;--amber:#f2b84b;--amberbg:#3a2d12;--red:#ff8f84;--redbg:#3c1b18;--ok:#7fd69b;--okbg:#15301f;--tint:rgba(43,176,184,.09);--sh:0 1px 2px rgba(0,0,0,.4)}button.primary,.slot[aria-pressed=true]{color:#04252a}}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--chart);font-size:15px;line-height:1.5;display:grid;grid-template-columns:236px 1fr}
-nav{background:var(--scrub);color:#e8f1ee;padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.brand{font-size:18px;font-weight:600;padding:4px 12px 18px;line-height:1.25}
-.brand small{display:block;font-weight:400;font-size:13px;opacity:.7}
-nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:6px;color:#cfe0da}
-nav button:hover{background:rgba(255,255,255,.09)}
-nav button[aria-current=page]{background:#fff;color:#1f4d45;font-weight:600}
-:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-main{padding:28px 32px 56px;max-width:1120px;width:100%}
-h1{font-size:24px;margin:0;font-weight:600}
-h2{font-size:17px;margin:28px 0 10px;font-weight:600}
-h3{margin:0 0 4px;font-size:18px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.tools,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+html,body{margin:0;min-height:100%}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55;display:grid;grid-template-columns:248px minmax(0,1fr);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* Thanh bên */
+nav{background:var(--side);color:#e8f1ee;padding:20px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 10px 18px;margin-bottom:6px;font-size:16px;font-weight:600;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;opacity:.65}
+.logo{width:40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px;fill:#0a7b83}
+.grp{font-size:12.5px;color:#8fb2b7;padding:14px 12px 5px;font-weight:500}
+nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:#c4dadd;font-size:14.5px;transition:background .15s,color .15s}
+nav button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav button:focus-visible{outline:2px solid #5fd0d6}
+nav button[aria-current=page]{background:#fff;color:var(--side);font-weight:600}
+nav button[data-r=logout]{margin-top:auto;color:#f0b4ad}
+.credit{font-size:11.5px;opacity:.45;text-align:center;padding:8px 0 0}
+/* Nội dung */
+main{padding:28px 40px 72px;max-width:1180px;width:100%}
+h1{font-size:25px;margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+h2{font-size:16.5px;margin:30px 0 12px;font-weight:600}
+h3{margin:0 0 4px;font-size:19px;font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.tools,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{flex:1 1 170px}
 input,select,textarea,button{font:inherit}
-input,select,textarea{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
-button{padding:8px 14px;border:1px solid var(--line);background:var(--paper);border-radius:6px;cursor:pointer;color:var(--ink)}
-button:hover{border-color:var(--scrub2)}
-button.primary{background:var(--scrub2);border-color:var(--scrub2);color:#fff}
-button.primary:hover{filter:brightness(1.08)}
+input,select,textarea{padding:10px 12px;min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);min-width:0;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,123,131,.2)}
+input[readonly]{background:var(--tint);color:var(--muted)}
+input[type=search]{min-width:240px;padding-left:36px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8f95' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 11px center/18px no-repeat}
+button{padding:9px 16px;min-height:40px;border:1px solid var(--line);background:var(--paper);border-radius:9px;cursor:pointer;color:var(--ink);font-weight:500;transition:border-color .15s,background .15s,transform .05s}
+button:hover:not(:disabled){border-color:var(--brand);background:var(--tint)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover:not(:disabled){background:var(--brand-d);border-color:var(--brand-d)}
 button.danger{color:var(--red)}
+button.danger:hover:not(:disabled){background:var(--redbg);border-color:transparent}
+button.danger-fill{background:var(--red);border-color:var(--red);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
-label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
-label input,label select,label textarea{font-size:15px;color:var(--ink)}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
-.tablewrap{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-weight:600;color:var(--muted);font-size:13px;background:rgba(127,160,150,.08)}
+label{display:grid;gap:5px;font-size:13.5px;color:var(--muted);font-weight:500}
+label input,label select,label textarea{font-size:15px;color:var(--ink);font-weight:400}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:22px;margin-bottom:18px}
+.panel>h2:first-child{margin-top:0}
+.tablewrap{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px;background:var(--tint)}
 tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
 td.act{text-align:right}
-td.act button{padding:4px 10px;font-size:13px;margin-left:6px}
+td.act button{padding:4px 12px;min-height:34px;font-size:13.5px;margin-left:6px;border-radius:7px}
 tr.low td{background:var(--amberbg)}
-tr.empty td{color:var(--muted);text-align:center;padding:28px}
-.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;background:var(--chart);border:1px solid var(--line)}
+tr.empty td{color:var(--muted);text-align:center;padding:44px 16px;white-space:normal}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;font-size:13px;font-weight:500;background:var(--bg);border:1px solid var(--line)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .badge.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
 .badge.warn{background:var(--amberbg);color:var(--amber);border-color:transparent}
 .badge.bad{background:var(--redbg);color:var(--red);border-color:transparent}
-.hint{color:var(--muted);font-size:13.5px;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:8px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;border-left:4px solid var(--scrub2)}
-.stat.warn{border-left-color:var(--amber)}
-.stat b{display:block;font-size:26px;font-weight:600;line-height:1.2}
-.stat span{color:var(--muted);font-size:13.5px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:16px}
-.slot{padding:10px 0;text-align:center;border:1px solid var(--scrub2);color:var(--scrub2);font-weight:500}
-.slot[aria-pressed=true]{background:var(--scrub2);color:#fff}
-.slot:disabled{border-color:var(--line);background:rgba(127,160,150,.1);color:var(--muted);text-decoration:line-through}
-.bars{display:grid;gap:8px;padding:14px 16px}
-.bar-row{display:grid;grid-template-columns:130px 1fr 130px;gap:12px;align-items:center;font-size:14px}
-.bar-track{background:var(--chart);border-radius:4px;height:14px;overflow:hidden}
-.bar-fill{display:block;height:100%;background:var(--scrub2);border-radius:4px}
-dialog{border:0;border-radius:10px;padding:0;width:min(560px,94vw);box-shadow:0 12px 40px rgba(0,0,0,.3);background:var(--paper);color:var(--ink)}
-dialog::backdrop{background:rgba(10,20,18,.5)}
-dialog form{padding:22px;display:grid;gap:12px}
-.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
-.rx{display:grid;grid-template-columns:2fr 76px 2fr 34px;gap:8px}
-.invoice dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:12px 0}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.count{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:16px 18px;transition:border-color .15s}
+a.stat:hover{border-color:var(--brand)}
+.stat.warn{background:var(--amberbg);border-color:transparent}
+.stat span{display:block;color:var(--muted);font-size:14px}
+.stat b{display:block;font-size:28px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-top:2px}
+.stat.warn b{color:var(--amber)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:18px}
+.slot{padding:10px 0;text-align:center;border-color:rgba(10,123,131,.45);color:var(--brand);font-variant-numeric:tabular-nums}
+.slot[aria-pressed=true]{background:var(--brand);color:#fff}
+.slot:disabled{border-color:var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 140px;gap:12px;align-items:center;font-size:14.5px}
+.bar-track{background:rgba(10,123,131,.12);border-radius:99px;height:10px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--brand);border-radius:99px}
+dialog{border:0;border-radius:16px;padding:0;width:min(580px,94vw);max-height:92vh;box-shadow:0 24px 70px rgba(8,30,34,.4);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(8,30,34,.55)}
+dialog form{padding:26px;display:grid;gap:14px}
+.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.rx{display:grid;grid-template-columns:2fr 80px 2fr 40px;gap:8px}
+.invoice{border:1px dashed var(--line);border-radius:12px;padding:18px 20px}
+.invoice h3::before{content:"Phòng khám đa khoa";display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.invoice dl{display:grid;grid-template-columns:1fr auto;gap:0 16px;margin:12px 0 0}
+.invoice dt,.invoice dd{padding:9px 0;border-bottom:1px dashed var(--line);margin:0}
 .invoice dt{color:var(--muted)}
-.invoice dd{margin:0;text-align:right}
-.invoice .total{font-size:20px;font-weight:600;border-top:1px solid var(--line);padding-top:10px}
-#toast{position:fixed;bottom:22px;right:22px;padding:12px 16px;border-radius:8px;background:var(--scrub2);color:#fff;max-width:380px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:99}
+.invoice dd{text-align:right}
+.invoice .total{font-size:20px;font-weight:700;border-bottom:0;border-top:1px solid var(--line);color:var(--ink)}
+.skel{height:84px;border-radius:14px;background:linear-gradient(90deg,var(--line),var(--tint),var(--line));background-size:200% 100%;animation:sk 1.2s linear infinite;margin-bottom:14px}
+@keyframes sk{to{background-position:-200% 0}}
+#toast{position:fixed;bottom:22px;right:22px;padding:13px 18px;border-radius:11px;background:var(--ok);color:#fff;max-width:380px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:99;box-shadow:0 8px 28px rgba(8,30,34,.3)}
+#toast{background:#0f6a45}
 #toast.show{opacity:1;transform:none}
 #toast.bad{background:#b3261e}
-@media(max-width:780px){body{grid-template-columns:1fr}nav{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}.brand{display:none}nav button{white-space:nowrap}main{padding:18px 14px 40px}.bar-row{grid-template-columns:90px 1fr 100px}}
+@media(max-width:860px){body{grid-template-columns:1fr}nav{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:8px;gap:4px}.brand,.credit,.grp{display:none}nav button{white-space:nowrap;padding:9px 12px}nav button[data-r=logout]{margin:0}main{padding:20px 14px 48px}h1{font-size:22px}.bar-row{grid-template-columns:90px 1fr 100px}.rx{grid-template-columns:1fr 70px}.rx input[name=lieudung]{grid-column:1/2}input[type=search]{min-width:0;flex:1}}
 @media print{body>*:not(dialog){display:none!important}dialog{position:static;box-shadow:none;width:100%}.foot{display:none}}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -93,15 +121,34 @@ const view = $('#view');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => Number(n || 0).toLocaleString('vi-VN') + ' đ';
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const gio = s => String(s || '').slice(0, 16).replace('T', ' ');
+const ngay = s => { const p = String(s || '').slice(0, 10).split('-'); return p.length === 3 ? p.reverse().join('/') : (s || ''); };
+const gio = s => { s = String(s || '').replace('T', ' '); return s ? ngay(s) + ' ' + s.slice(11, 16) : ''; };
 const opt = (rows, label, sel) => rows.map(r => `<option value="${esc(r.id)}"${String(r.id) === String(sel) ? ' selected' : ''}>${esc(label(r))}</option>`).join('');
 const statusBadge = s => `<span class="badge ${s === 'đã khám' || s === 'đã thanh toán' ? 'ok' : s === 'đã hủy' ? 'bad' : 'warn'}">${esc(s)}</span>`;
+const loaiBadge = id => id ? `<span class="badge">Tái khám của #${esc(id)}</span>` : '<span class="badge ok">Khám mới</span>';
 
+let TOKEN = sessionStorage.getItem('adminToken');
 async function api(path, method = 'GET', body) {
-  const r = await fetch(API + '/api' + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(API + '/api' + path, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN }, body: body ? JSON.stringify(body) : undefined });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || 'Có lỗi xảy ra.');
+  if (r.status === 401) { sessionStorage.removeItem('adminToken'); TOKEN = null; loginView(); throw new Error(d.error || 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'); }
+  if (!r.ok) throw new Error(d.error || 'Có lỗi xảy ra. Vui lòng thử lại.');
   return d;
+}
+function loginView() {
+  $('#nav').style.display = 'none'; document.body.style.gridTemplateColumns = '1fr';
+  view.innerHTML = `<div class="panel" style="max-width:420px;margin:9vh auto 0;padding:30px"><div class="logo" style="background:var(--side);margin-bottom:18px"><svg style="fill:#fff" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div><h1 style="font-size:22px;margin-bottom:4px">Đăng nhập quản trị</h1><p class="hint" style="margin:0 0 18px">Dành cho nhân viên phòng khám.</p>
+    <form id="lg" style="display:grid;gap:14px"><label>Tên đăng nhập<input name="tendangnhap" autocomplete="username" required autofocus></label>
+    <label>Mật khẩu<input name="matkhau" type="password" autocomplete="current-password" required></label><button class="primary">Đăng nhập</button></form>
+    <p class="hint">Bệnh nhân đặt lịch tại <a href="benhnhan.html">trang bệnh nhân</a>.</p></div>`;
+  $('#lg').onsubmit = safe(async e => {
+    e.preventDefault();
+    const r = await fetch(API + '/api/auth/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(e.target))) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Sai tên đăng nhập hoặc mật khẩu.');
+    TOKEN = d.token; sessionStorage.setItem('adminToken', TOKEN);
+    $('#nav').style.display = ''; document.body.style.gridTemplateColumns = ''; route();
+  });
 }
 let tt;
 function toast(msg, bad) {
@@ -118,34 +165,45 @@ function dialog(html, onSubmit) {
   d.innerHTML = `<form method="dialog">${html}</form>`;
   document.body.appendChild(d);
   d.addEventListener('close', () => d.remove());
-  $('form', d).addEventListener('submit', safe(async e => {
+  $('form', d).addEventListener('submit', async e => {
     if (e.submitter && e.submitter.value === 'cancel') return;
     e.preventDefault();
-    if (onSubmit) await onSubmit(d);
-    d.close();
-  }));
+    const sb = e.submitter; if (sb) sb.disabled = true;
+    try { if (onSubmit) await onSubmit(d); d.close(); } catch (er) { toast(er.message, true); } finally { if (sb) sb.disabled = false; }
+  });
   d.showModal();
   return d;
 }
 const info = (title, body) => dialog(`<h3>${title}</h3>${body}<div class="foot"><button class="primary" value="cancel">Đóng</button></div>`);
+// Hộp xác nhận thay cho confirm() của trình duyệt
+const ask = (title, msg, ok, danger = true) => new Promise(res => {
+  const d = document.createElement('dialog');
+  d.innerHTML = `<form method="dialog"><h3>${title}</h3><p class="hint" style="margin:0">${msg}</p><div class="foot"><button value="no" autofocus>Quay lại</button><button class="${danger ? 'danger-fill' : 'primary'}" value="yes">${ok}</button></div></form>`;
+  document.body.appendChild(d);
+  d.addEventListener('close', () => { res(d.returnValue === 'yes'); d.remove(); });
+  d.showModal();
+});
 
 // ---- CRUD dùng chung (Bệnh nhân, Bác sĩ, Thuốc) ----
 async function crudView(c) {
   const rows = await api('/' + c.path);
-  view.innerHTML = `<header class="bar"><h1>${c.title}</h1><div class="tools"><input id="q" type="search" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"><button id="add" class="primary">${c.add}</button></div></header>
-    ${c.top ? c.top(rows) : ''}<div class="tablewrap"><table><thead><tr>${c.cols.map(x => `<th>${x.l}</th>`).join('')}<th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="more"></div>`;
+  view.innerHTML = `<header class="bar"><h1>${c.title}</h1><div class="tools"><input id="q" type="search" placeholder="Tìm theo tên, mã, số điện thoại…" aria-label="Tìm kiếm"><button id="add" class="primary">+ ${c.add}</button></div></header>
+    ${c.top ? c.top(rows) : ''}<p class="count" id="cnt"></p><div class="tablewrap"><table><thead><tr>${c.cols.map(x => `<th>${x.l}</th>`).join('')}<th></th></tr></thead><tbody id="tb"></tbody></table></div><div id="more"></div>`;
   const draw = () => {
-    const t = $('#q').value.toLowerCase();
+    const t = $('#q').value.toLowerCase().trim();
     const list = rows.filter(r => Object.values(r).join(' ').toLowerCase().includes(t));
+    $('#cnt').textContent = t ? `${list.length} / ${rows.length} kết quả` : `${rows.length} mục`;
     $('#tb').innerHTML = list.map(r => `<tr class="${c.rowClass ? c.rowClass(r) : ''}">${c.cols.map(x => `<td>${x.f ? x.f(r) : esc(r[x.k])}</td>`).join('')}
       <td class="act">${c.extra ? c.extra(r) : ''}<button data-e="${r.id}">Sửa</button><button class="danger" data-d="${r.id}">Xóa</button></td></tr>`).join('')
-      || `<tr class="empty"><td colspan="${c.cols.length + 1}">Chưa có dữ liệu. Chọn “${c.add}” để bắt đầu.</td></tr>`;
+      || `<tr class="empty"><td colspan="${c.cols.length + 1}">${t ? 'Không tìm thấy kết quả phù hợp.' : `Chưa có dữ liệu. Chọn “${c.add}” để bắt đầu.`}</td></tr>`;
   };
   draw(); $('#q').oninput = draw;
   const form = (row = {}) => {
     const body = c.fields.map(f => f.opts
       ? `<label>${f.l}<select name="${f.k}">${f.opts.map(o => `<option${o === row[f.k] ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`
-      : `<label>${f.l}<input name="${f.k}" type="${f.t || 'text'}" ${f.t === 'number' ? `min="${f.min ?? 0}" step="${f.step || 1}"` : ''} value="${esc(row[f.k])}" ${f.req ? 'required' : ''}></label>`).join('');
+      : f.area
+        ? `<label>${f.l}<textarea name="${f.k}" rows="3" maxlength="500">${esc(row[f.k])}</textarea></label>`
+        : `<label>${f.l}${f.req ? ' *' : ''}<input name="${f.k}" type="${f.t || 'text'}" ${f.t === 'number' ? `min="${f.min ?? 0}" step="${f.step || 1}"` : ''} value="${esc(row[f.k])}" ${f.req ? 'required' : ''}></label>`).join('');
     dialog(`<h3>${row.id ? 'Sửa thông tin' : c.add}</h3>${body}<div class="foot"><button value="cancel" formnovalidate>Hủy</button><button class="primary">Lưu</button></div>`,
       async d => {
         await api(`/${c.path}${row.id ? '/' + row.id : ''}`, row.id ? 'PUT' : 'POST', Object.fromEntries(new FormData($('form', d))));
@@ -156,7 +214,7 @@ async function crudView(c) {
   $('#tb').onclick = safe(async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.e) form(rows.find(r => r.id == b.dataset.e));
-    if (b.dataset.d && confirm('Xóa dòng này? Thao tác không hoàn tác được.')) { await api(`/${c.path}/${b.dataset.d}`, 'DELETE'); toast('Đã xóa.'); route(); }
+    if (b.dataset.d && await ask('Xóa dòng này?', 'Thao tác này không thể hoàn tác.', 'Xóa')) { await api(`/${c.path}/${b.dataset.d}`, 'DELETE'); toast('Đã xóa.'); route(); }
     if (b.dataset.x) await c.onExtra(b.dataset.x, b);
   });
   return rows;
@@ -167,75 +225,91 @@ async function vTongQuan() {
   const [s, lk, th] = await Promise.all([api('/tongquan'), api('/lichkham'), api('/thuoc/ton-kho')]);
   const hn = lk.filter(l => l.ngaygio.slice(0, 10) === today() && l.trangthai !== 'đã hủy').sort((a, b) => a.ngaygio.localeCompare(b.ngaygio));
   const thap = th.filter(t => Number(t.tonkho) < Number(t.dinhmuccanhbao));
-  view.innerHTML = `<header class="bar"><h1>Tổng quan</h1></header>
+  const homNay = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const st = (href, n, label, warn) => `<a class="stat ${warn ? 'warn' : ''}" href="#${href}"><span>${label}</span><b>${n}</b></a>`;
+  view.innerHTML = `<header class="bar"><div><h1>Tổng quan</h1><p class="hint" style="margin:2px 0 0">${esc(homNay)}</p></div></header>
     <div class="stats">
-      <div class="stat"><b>${s.lich_homnay}</b><span>Lịch khám hôm nay</span></div>
-      <div class="stat"><b>${s.benhnhan}</b><span>Bệnh nhân</span></div>
-      <div class="stat ${s.cho_thanh_toan ? 'warn' : ''}"><b>${s.cho_thanh_toan}</b><span>Hóa đơn chờ thanh toán</span></div>
-      <div class="stat ${s.thuoc_thap ? 'warn' : ''}"><b>${s.thuoc_thap}</b><span>Thuốc dưới định mức</span></div>
-      <div class="stat"><b>${money(s.doanhthu_thang)}</b><span>Doanh thu tháng này</span></div></div>
-    <h2>Lịch khám hôm nay</h2>${table(['Giờ', 'Bác sĩ', 'Bệnh nhân', 'Trạng thái'], hn.map(l => [l.ngaygio.slice(11, 16), esc(l.bacsi), esc(l.benhnhan || '—'), statusBadge(l.trangthai)]), 'Hôm nay chưa có lịch khám.')}
+      ${st('lich', s.lich_homnay, 'Lịch khám hôm nay')}
+      ${st('benhan', s.lich_cho_kham, 'Đã đặt, chờ khám', s.lich_cho_kham)}
+      ${st('benhnhan', s.benhnhan, 'Bệnh nhân')}
+      ${st('hoadon', s.cho_thanh_toan, 'Hóa đơn chờ thanh toán', s.cho_thanh_toan)}
+      ${st('kho', s.thuoc_thap, 'Thuốc dưới định mức', s.thuoc_thap)}
+      ${st('thongke', money(s.doanhthu_thang), 'Doanh thu tháng này')}</div>
+    <h2>Lịch khám hôm nay</h2>${table(['Giờ', 'Bác sĩ', 'Bệnh nhân', 'Loại', 'Trạng thái'], hn.map(l => [l.ngaygio.slice(11, 16), esc(l.bacsi), esc(l.benhnhan || '—'), loaiBadge(l.benhan_goc_id), statusBadge(l.trangthai)]), 'Hôm nay chưa có lịch khám.')}
     ${thap.length ? `<h2>Thuốc cần nhập thêm</h2>${table(['Thuốc', 'Tồn kho', 'Định mức'], thap.map(t => [esc(t.ten), `<b>${t.tonkho}</b> ${esc(t.donvi)}`, t.dinhmuccanhbao]))}` : ''}`;
 }
 
 // ---- Bệnh nhân ----
 const vBenhNhan = () => crudView({
   path: 'benhnhan', title: 'Bệnh nhân', add: 'Thêm bệnh nhân',
-  cols: [{ l: 'Mã', k: 'id' }, { l: 'Họ tên', k: 'hoten' }, { l: 'Ngày sinh', k: 'ngaysinh' }, { l: 'Giới tính', k: 'gioitinh' }, { l: 'Số điện thoại', k: 'sdt' }, { l: 'Địa chỉ', k: 'diachi' }],
+  cols: [{ l: 'Mã', k: 'id' }, { l: 'Họ tên', f: r => `<b>${esc(r.hoten)}</b>` }, { l: 'Ngày sinh', f: r => ngay(r.ngaysinh) }, { l: 'Giới tính', k: 'gioitinh' }, { l: 'Số điện thoại', k: 'sdt' }, { l: 'Địa chỉ', k: 'diachi' }],
   fields: [{ k: 'hoten', l: 'Họ tên', req: 1 }, { k: 'ngaysinh', l: 'Ngày sinh', t: 'date', req: 1 }, { k: 'gioitinh', l: 'Giới tính', opts: ['Nam', 'Nữ', 'Khác'] }, { k: 'sdt', l: 'Số điện thoại' }, { k: 'diachi', l: 'Địa chỉ' }],
   extra: r => `<button data-x="${r.id}">Hồ sơ</button>`,
   onExtra: async id => {
     const ba = await api('/benhan?benhnhan_id=' + id);
-    info('Hồ sơ khám bệnh', table(['Mã', 'Ngày khám', 'Chẩn đoán', 'Loại'], ba.map(b => [b.id, esc(b.ngaykham), esc(b.chuandoan), b.benhan_goc_id ? `Tái khám của #${b.benhan_goc_id}` : 'Bệnh gốc']), 'Bệnh nhân chưa có bệnh án.'));
+    info('Hồ sơ khám bệnh', table(['Mã', 'Ngày khám', 'Chẩn đoán', 'Loại'], ba.map(b => [b.id, ngay(b.ngaykham), esc(b.chuandoan), b.benhan_goc_id ? `Tái khám của #${b.benhan_goc_id}` : 'Bệnh gốc']), 'Bệnh nhân chưa có bệnh án.'));
   },
 });
 
 // ---- Bác sĩ ----
 const vBacSi = () => crudView({
   path: 'bacsi', title: 'Bác sĩ', add: 'Thêm bác sĩ',
-  cols: [{ l: 'Mã', k: 'id' }, { l: 'Họ tên', k: 'hoten' }, { l: 'Chuyên khoa', k: 'chuyenkhoa' }, { l: 'Số điện thoại', k: 'sdt' }],
-  fields: [{ k: 'hoten', l: 'Họ tên', req: 1 }, { k: 'chuyenkhoa', l: 'Chuyên khoa', req: 1 }, { k: 'sdt', l: 'Số điện thoại' }],
+  cols: [{ l: 'Mã', k: 'id' }, { l: 'Họ tên', f: r => `<b>${esc(r.hoten)}</b>` }, { l: 'Chuyên khoa', k: 'chuyenkhoa' }, { l: 'Học vị', k: 'hocvi' }, { l: 'Kinh nghiệm', f: r => `${esc(r.kinhnghiem)} năm` }, { l: 'Phí khám', f: r => money(r.phikham) }, { l: 'Số điện thoại', k: 'sdt' }],
+  fields: [{ k: 'hoten', l: 'Họ tên', req: 1 }, { k: 'chuyenkhoa', l: 'Chuyên khoa', req: 1 }, { k: 'hocvi', l: 'Học vị (ví dụ: Thạc sĩ, Bác sĩ)' }, { k: 'kinhnghiem', l: 'Số năm kinh nghiệm', t: 'number' }, { k: 'phikham', l: 'Phí khám (đ)', t: 'number', step: 1000, req: 1 }, { k: 'sdt', l: 'Số điện thoại' }, { k: 'gioithieu', l: 'Giới thiệu (hiện cho bệnh nhân xem)', area: 1 }],
 });
 
-// ---- Đặt lịch khám ----
+// ---- Lịch khám ----
 async function vLich() {
-  const [bs, lk] = await Promise.all([api('/bacsi'), api('/lichkham')]);
+  const [bs, lk, bn, ba] = await Promise.all([api('/bacsi'), api('/lichkham'), api('/benhnhan'), api('/benhan')]);
+  const goc = ba.filter(b => !b.benhan_goc_id);
+  const bnCo = bn.filter(p => goc.some(g => String(g.benhnhan_id) === String(p.id)));
   let chosen = null;
-  view.innerHTML = `<header class="bar"><h1>Đặt lịch khám</h1></header>
-    <div class="panel"><div class="row">
-      <label>Bác sĩ<select id="bs">${opt(bs, b => `${b.hoten} – ${b.chuyenkhoa}`)}</select></label>
-      <label>Ngày khám<input id="ngay" type="date" value="${today()}" min="${today()}"></label>
-      <button id="book" class="primary" disabled>Đặt lịch</button></div>
-      <div id="slots" class="slots" role="group" aria-label="Khung giờ"></div>
-      <p class="hint">Mỗi ca 30 phút. Giờ đã có lịch hiển thị gạch ngang. Bệnh nhân được gắn vào lịch khi lập bệnh án.</p></div>
+  view.innerHTML = `<header class="bar"><h1>Lịch khám</h1></header>
+    <div class="panel"><h2>Hẹn tái khám</h2>
+      <p class="hint" style="margin:-4px 0 16px">Lịch khám mới do bệnh nhân tự đặt ở cổng bệnh nhân. Tại đây chỉ hẹn tái khám cho bệnh nhân đã có bệnh án.</p>
+      ${bnCo.length && bs.length ? `<div class="row">
+        <label>Bệnh nhân<select id="bnsel">${opt(bnCo, b => `#${b.id} – ${b.hoten}`)}</select></label>
+        <label>Tái khám bệnh án<select id="gocsel"></select></label>
+        <label>Bác sĩ<select id="bs">${opt(bs, b => `${b.hoten} – ${b.chuyenkhoa}`)}</select></label>
+        <label>Ngày tái khám<input id="ngay" type="date" value="${today()}" min="${today()}"></label></div>
+        <div id="slots" class="slots" role="group" aria-label="Khung giờ"></div>
+        <p class="hint" id="pick">Chọn một khung giờ trống. Mỗi ca 30 phút; giờ gạch ngang là đã có lịch.</p>
+        <div class="foot"><button id="book" class="primary" disabled>Hẹn tái khám</button></div>`
+      : '<p class="hint" style="margin:0">Chưa có bệnh nhân nào có bệnh án để hẹn tái khám.</p>'}</div>
     <div class="bar"><h2 style="margin:0">Danh sách lịch khám</h2>
-      <select id="fs" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option>đã đặt</option><option>đã khám</option><option>đã hủy</option></select></div>
-    <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Giờ khám</th><th>Bác sĩ</th><th>Bệnh nhân</th><th>Trạng thái</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>`;
+      <select id="fs" style="width:auto" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option>đã đặt</option><option>đã khám</option><option>đã hủy</option></select></div>
+    <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Giờ khám</th><th>Bác sĩ</th><th>Bệnh nhân</th><th>Loại</th><th>Trạng thái</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>`;
   const draw = () => {
     const f = $('#fs').value;
-    $('#tb').innerHTML = lk.filter(l => !f || l.trangthai === f).map(l => `<tr><td>${l.id}</td><td>${gio(l.ngaygio)}</td><td>${esc(l.bacsi)}</td><td>${esc(l.benhnhan || '—')}</td><td>${statusBadge(l.trangthai)}</td>
-      <td class="act">${l.trangthai === 'đã đặt' ? `<button class="danger" data-h="${l.id}">Hủy lịch</button>` : ''}</td></tr>`).join('') || '<tr class="empty"><td colspan="6">Không có lịch khám.</td></tr>';
+    $('#tb').innerHTML = lk.filter(l => !f || l.trangthai === f).map(l => `<tr><td>${l.id}</td><td>${gio(l.ngaygio)}</td><td>${esc(l.bacsi)}</td><td>${esc(l.benhnhan || '—')}</td><td>${loaiBadge(l.benhan_goc_id)}</td><td>${statusBadge(l.trangthai)}</td>
+      <td class="act">${l.trangthai === 'đã đặt' ? `<button class="danger" data-h="${l.id}">Hủy lịch</button>` : ''}</td></tr>`).join('') || '<tr class="empty"><td colspan="7">Không có lịch khám.</td></tr>';
   };
   draw(); $('#fs').onchange = draw;
+  $('#tb').onclick = safe(async e => {
+    const b = e.target.closest('[data-h]');
+    if (b && await ask('Hủy lịch khám này?', 'Khung giờ sẽ được trả lại để người khác đặt.', 'Hủy lịch')) { await api(`/lichkham/${b.dataset.h}/huy`, 'PUT'); toast('Đã hủy lịch.'); route(); }
+  });
+  if (!$('#bnsel')) return;
+  const syncGoc = () => {
+    const r = goc.filter(g => String(g.benhnhan_id) === $('#bnsel').value);
+    $('#gocsel').innerHTML = opt(r, g => `#${g.id} – ${g.chuandoan || 'chưa có chẩn đoán'} (${ngay(g.ngaykham)})`);
+  };
   const load = safe(async () => {
     chosen = null; $('#book').disabled = true;
-    if (!$('#bs').value) { $('#slots').innerHTML = '<p class="hint">Hãy thêm bác sĩ trước.</p>'; return; }
     const s = await api(`/bacsi/${$('#bs').value}/lich-trong?ngay=${$('#ngay').value}`);
-    $('#slots').innerHTML = s.map(x => `<button class="slot" data-g="${x.gio}" aria-pressed="false" ${x.trong ? '' : 'disabled'}>${x.gio}</button>`).join('');
+    $('#slots').innerHTML = s.map(x => `<button type="button" class="slot" data-g="${x.gio}" aria-pressed="false" ${x.trong ? '' : 'disabled'}>${x.gio}</button>`).join('') || '<p class="hint">Bác sĩ không có ca trong ngày này.</p>';
   });
+  $('#bnsel').onchange = syncGoc; syncGoc();
   $('#bs').onchange = $('#ngay').onchange = load;
   $('#slots').onclick = e => {
     const b = e.target.closest('.slot'); if (!b) return;
     $$('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', 'true'); chosen = b.dataset.g; $('#book').disabled = false;
+    $('#pick').textContent = `Đã chọn ${chosen} ngày ${ngay($('#ngay').value)}.`;
   };
   $('#book').onclick = safe(async () => {
-    await api('/lichkham', 'POST', { bacsi_id: $('#bs').value, ngaygio: `${$('#ngay').value} ${chosen}:00` });
-    toast('Đã đặt lịch khám.'); route();
-  });
-  $('#tb').onclick = safe(async e => {
-    const b = e.target.closest('[data-h]');
-    if (b && confirm('Hủy lịch khám này?')) { await api(`/lichkham/${b.dataset.h}/huy`, 'PUT'); toast('Đã hủy lịch.'); route(); }
+    await api('/lichkham', 'POST', { bacsi_id: $('#bs').value, benhnhan_id: $('#bnsel').value, benhan_goc_id: $('#gocsel').value, ngaygio: `${$('#ngay').value} ${chosen}:00` });
+    toast('Đã hẹn lịch tái khám.'); route();
   });
   load();
 }
@@ -245,30 +319,33 @@ async function vBenhAn() {
   const [bn, lk, ba] = await Promise.all([api('/benhnhan'), api('/lichkham'), api('/benhan')]);
   const free = lk.filter(l => l.trangthai === 'đã đặt' && !l.benhan_id);
   view.innerHTML = `<header class="bar"><h1>Bệnh án</h1></header>
-    <form id="f" class="panel"><div class="row">
+    <form id="f" class="panel"><h2>Lập bệnh án mới</h2><div class="row">
+      <label>Lịch khám<select name="lichkham_id" id="lk" required>${opt(free, l => `#${l.id} – ${l.benhnhan || 'chưa rõ bệnh nhân'} – ${l.bacsi} – ${gio(l.ngaygio)}`)}</select></label>
       <label>Bệnh nhân<select name="benhnhan_id" id="bn" required>${opt(bn, b => `#${b.id} – ${b.hoten}`)}</select></label>
-      <label>Lịch khám<select name="lichkham_id" required>${opt(free, l => `#${l.id} – ${l.bacsi} – ${gio(l.ngaygio)}`)}</select></label>
-      <label>Loại khám<select id="loai"><option value="moi">Khám mới (bệnh gốc)</option><option value="tai">Tái khám</option></select></label>
-      <label id="gocw" hidden>Bệnh án gốc<select name="benhan_goc_id" id="goc"></select></label></div>
-      <div class="row" style="margin-top:12px"><label style="flex:1">Chẩn đoán<input name="chuandoan"></label><label style="flex:1">Ghi chú<input name="ghichu"></label>
+      <label>Loại khám<input id="loai" readonly></label></div>
+      <div class="row" style="margin-top:14px"><label style="flex:2 1 240px">Chẩn đoán<input name="chuandoan"></label><label style="flex:2 1 240px">Ghi chú<input name="ghichu"></label>
       <button class="primary" ${free.length && bn.length ? '' : 'disabled'}>Lập bệnh án</button></div>
-      ${free.length ? '<p class="hint">Lập bệnh án xong, lịch khám tự chuyển sang “đã khám”.</p>' : '<p class="hint">Chưa có lịch khám nào ở trạng thái “đã đặt”. Hãy đặt lịch trước.</p>'}</form>
+      ${free.length ? '<p class="hint">Loại khám lấy theo lịch: lịch bệnh nhân tự đặt là khám mới, lịch phòng khám hẹn là tái khám. Lập xong, lịch khám tự chuyển sang “đã khám”.</p>' : '<p class="hint">Chưa có lịch khám nào ở trạng thái “đã đặt”. Bệnh nhân đặt lịch ở cổng bệnh nhân, hoặc hẹn tái khám ở mục Lịch khám.</p>'}</form>
     <h2>Danh sách bệnh án</h2>
     <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Bệnh nhân</th><th>Ngày khám</th><th>Chẩn đoán</th><th>Loại</th><th></th></tr></thead>
-    <tbody id="tb">${ba.map(b => `<tr><td>${b.id}</td><td>${esc(b.benhnhan)}</td><td>${esc(b.ngaykham)}</td><td>${esc(b.chuandoan)}</td>
+    <tbody id="tb">${ba.map(b => `<tr><td>${b.id}</td><td><b>${esc(b.benhnhan)}</b></td><td>${ngay(b.ngaykham)}</td><td>${esc(b.chuandoan)}</td>
       <td>${b.benhan_goc_id ? `<span class="badge">Tái khám của #${b.benhan_goc_id}</span>` : '<span class="badge ok">Bệnh gốc</span>'}</td>
       <td class="act"><button data-rx="${b.id}">Kê đơn</button>${b.benhan_goc_id ? '' : `<button data-tk="${b.id}">Các lần tái khám</button>`}</td></tr>`).join('') || '<tr class="empty"><td colspan="6">Chưa có bệnh án nào.</td></tr>'}</tbody></table></div>`;
+  const lkSel = $('#lk');
+  const cur = () => free.find(x => String(x.id) === lkSel.value);
   const sync = () => {
-    const tai = $('#loai').value === 'tai';
-    $('#gocw').hidden = !tai; $('#goc').disabled = !tai;
-    const roots = ba.filter(b => !b.benhan_goc_id && String(b.benhnhan_id) === $('#bn').value);
-    $('#goc').innerHTML = roots.length ? opt(roots, b => `#${b.id} – ${b.chuandoan || 'chưa có chẩn đoán'}`) : '<option value="">Bệnh nhân chưa có bệnh gốc</option>';
+    const l = cur();
+    if (l && l.benhnhan_id) $('#bn').value = l.benhnhan_id;
+    $('#bn').style.pointerEvents = l && l.benhnhan_id ? 'none' : '';
+    $('#loai').value = !l ? '' : l.benhan_goc_id ? `Tái khám của bệnh án #${l.benhan_goc_id}` : 'Khám mới (bệnh gốc)';
   };
-  $('#loai').onchange = $('#bn').onchange = sync; sync();
+  lkSel.onchange = sync; sync();
   $('#f').onsubmit = safe(async e => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target));
-    if ($('#loai').value === 'moi') delete d.benhan_goc_id;
+    const l = cur(); if (!l) throw new Error('Chưa chọn lịch khám.');
+    const f = Object.fromEntries(new FormData(e.target));
+    const d = { lichkham_id: l.id, benhnhan_id: l.benhnhan_id || f.benhnhan_id, chuandoan: f.chuandoan, ghichu: f.ghichu };
+    if (l.benhan_goc_id) d.benhan_goc_id = l.benhan_goc_id;
     await api('/benhan', 'POST', d); toast('Đã lập bệnh án.'); route();
   });
   $('#tb').onclick = safe(async e => {
@@ -276,21 +353,21 @@ async function vBenhAn() {
     if (b.dataset.rx) prescribe(b.dataset.rx);
     if (b.dataset.tk) {
       const t = await api(`/benhan/${b.dataset.tk}/tai-kham`);
-      info(`Tái khám của bệnh án #${b.dataset.tk}`, table(['Mã', 'Ngày khám', 'Chẩn đoán'], t.map(x => [x.id, esc(x.ngaykham), esc(x.chuandoan)]), 'Chưa có lần tái khám nào.'));
+      info(`Tái khám của bệnh án #${b.dataset.tk}`, table(['Mã', 'Ngày khám', 'Chẩn đoán'], t.map(x => [x.id, ngay(x.ngaykham), esc(x.chuandoan)]), 'Chưa có lần tái khám nào.'));
     }
   });
 }
 
-// ---- Kê đơn (dùng chung cho Bệnh án và Đơn thuốc) ----
+// ---- Kê đơn ----
 async function prescribe(benhanId) {
   const [thuoc, ba] = await Promise.all([api('/thuoc'), benhanId ? [] : api('/benhan')]);
-  const line = () => `<div class="rx"><select name="thuoc_id">${opt(thuoc, t => `${t.ten} (còn ${t.tonkho} ${t.donvi})`)}</select>
-    <input name="soluong" type="number" min="1" value="1" aria-label="Số lượng"><input name="lieudung" placeholder="Liều dùng" aria-label="Liều dùng">
-    <button type="button" class="danger" data-x aria-label="Bỏ dòng">×</button></div>`;
+  const line = () => `<div class="rx"><select name="thuoc_id" aria-label="Thuốc">${opt(thuoc, t => `${t.ten} (còn ${t.tonkho} ${t.donvi})`)}</select>
+    <input name="soluong" type="number" min="1" value="1" aria-label="Số lượng"><input name="lieudung" placeholder="Liều dùng, ví dụ: 2 viên/ngày" aria-label="Liều dùng">
+    <button type="button" class="danger" data-x aria-label="Bỏ dòng" style="padding:0">×</button></div>`;
   const d = dialog(`<h3>Kê đơn thuốc${benhanId ? ` cho bệnh án #${benhanId}` : ''}</h3>
     ${benhanId ? '' : `<label>Bệnh án<select name="benhan_id">${opt(ba, b => `#${b.id} – ${b.benhnhan} – ${b.chuandoan || ''}`)}</select></label>`}
-    <div id="lines">${line()}</div><button type="button" id="more">Thêm thuốc</button>
-    <p class="hint">Vượt tồn kho thì cả đơn bị hủy, tồn kho không thay đổi.</p>
+    <div id="lines" style="display:grid;gap:8px">${line()}</div><button type="button" id="more">+ Thêm thuốc</button>
+    <p class="hint" style="margin:0">Nếu vượt tồn kho, cả đơn bị hủy và tồn kho không thay đổi.</p>
     <div class="foot"><button value="cancel" formnovalidate>Hủy</button><button class="primary">Lưu đơn thuốc</button></div>`,
     async dlg => {
       const rows = $$('.rx', dlg).map(r => ({ thuoc_id: +$('[name=thuoc_id]', r).value, soluong: +$('[name=soluong]', r).value, lieudung: $('[name=lieudung]', r).value }));
@@ -307,9 +384,9 @@ async function prescribe(benhanId) {
 // ---- Đơn thuốc ----
 async function vDonThuoc() {
   const dt = await api('/donthuoc');
-  view.innerHTML = `<header class="bar"><h1>Đơn thuốc</h1><button id="new" class="primary">Kê đơn mới</button></header>
+  view.innerHTML = `<header class="bar"><h1>Đơn thuốc</h1><button id="new" class="primary">+ Kê đơn mới</button></header>
     <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Ngày lập</th><th>Bệnh nhân</th><th>Bệnh án</th><th>Số loại</th><th>Tiền thuốc</th><th></th></tr></thead>
-    <tbody id="tb">${dt.map(x => `<tr><td>${x.id}</td><td>${esc(x.ngaylap)}</td><td>${esc(x.benhnhan)}</td><td>#${x.benhan_id}</td><td>${x.so_loai}</td><td>${money(x.tien)}</td><td class="act"><button data-i="${x.id}">Chi tiết</button></td></tr>`).join('') || '<tr class="empty"><td colspan="7">Chưa có đơn thuốc nào.</td></tr>'}</tbody></table></div>`;
+    <tbody id="tb">${dt.map(x => `<tr><td>${x.id}</td><td>${ngay(x.ngaylap)}</td><td><b>${esc(x.benhnhan)}</b></td><td>#${x.benhan_id}</td><td>${x.so_loai}</td><td>${money(x.tien)}</td><td class="act"><button data-i="${x.id}">Chi tiết</button></td></tr>`).join('') || '<tr class="empty"><td colspan="7">Chưa có đơn thuốc nào.</td></tr>'}</tbody></table></div>`;
   $('#new').onclick = () => prescribe(null);
   $('#tb').onclick = safe(async e => {
     const b = e.target.closest('[data-i]'); if (!b) return;
@@ -322,10 +399,10 @@ async function vDonThuoc() {
 async function vKho() {
   await crudView({
     path: 'thuoc', title: 'Kho thuốc', add: 'Thêm thuốc',
-    cols: [{ l: 'Mã', k: 'id' }, { l: 'Tên thuốc', k: 'ten' }, { l: 'Đơn vị', k: 'donvi' }, { l: 'Giá bán', f: r => money(r.giaban) }, { l: 'Tồn kho', f: r => `<b>${esc(r.tonkho)}</b>` }, { l: 'Định mức cảnh báo', k: 'dinhmuccanhbao' }],
+    cols: [{ l: 'Mã', k: 'id' }, { l: 'Tên thuốc', f: r => `<b>${esc(r.ten)}</b>` }, { l: 'Đơn vị', k: 'donvi' }, { l: 'Giá bán', f: r => money(r.giaban) }, { l: 'Tồn kho', f: r => `<b>${esc(r.tonkho)}</b>` }, { l: 'Định mức cảnh báo', k: 'dinhmuccanhbao' }],
     fields: [{ k: 'ten', l: 'Tên thuốc', req: 1 }, { k: 'donvi', l: 'Đơn vị (viên, hộp…)', req: 1 }, { k: 'giaban', l: 'Giá bán (đ)', t: 'number', min: 1, step: '0.01', req: 1 }, { k: 'tonkho', l: 'Tồn kho', t: 'number', req: 1 }, { k: 'dinhmuccanhbao', l: 'Định mức cảnh báo', t: 'number', req: 1 }],
     rowClass: r => Number(r.tonkho) < Number(r.dinhmuccanhbao) ? 'low' : '',
-    top: rows => { const n = rows.filter(r => Number(r.tonkho) < Number(r.dinhmuccanhbao)).length; return n ? `<p class="panel"><span class="badge warn">${n} thuốc dưới định mức</span> Các dòng tô vàng cần nhập thêm.</p>` : ''; },
+    top: rows => { const n = rows.filter(r => Number(r.tonkho) < Number(r.dinhmuccanhbao)).length; return n ? `<p class="panel" style="padding:14px 18px"><span class="badge warn">${n} thuốc dưới định mức</span> Các dòng tô vàng cần nhập thêm.</p>` : ''; },
   });
   const logs = await api('/canhbao').catch(() => []);
   if (logs.length) {
@@ -339,19 +416,22 @@ async function vHoaDon() {
   const [hd, lk] = await Promise.all([api('/hoadon'), api('/lichkham')]);
   const free = lk.filter(l => l.trangthai === 'đã khám' && !hd.some(h => h.lichkham_id === l.id));
   view.innerHTML = `<header class="bar"><h1>Hóa đơn và thanh toán</h1></header>
-    <form id="f" class="panel"><div class="row">
-      <label>Lịch đã khám<select name="lichkham_id" required>${opt(free, l => `#${l.id} – ${l.benhnhan || ''} – ${gio(l.ngaygio)}`)}</select></label>
-      <label>Phí khám (đ)<input name="phikham" type="number" min="0" value="150000"></label>
+    <form id="f" class="panel"><h2>Lập hóa đơn</h2><div class="row">
+      <label style="flex:2 1 280px">Lịch đã khám<select name="lichkham_id" required>${opt(free, l => `#${l.id} – ${l.benhnhan || ''} – ${l.bacsi} – ${gio(l.ngaygio)}`)}</select></label>
+      <label>Phí khám (theo bác sĩ)<input id="pk" readonly></label>
       <button class="primary" ${free.length ? '' : 'disabled'}>Lập hóa đơn</button></div>
-      <p class="hint">${free.length ? 'Tiền thuốc tự tính từ các đơn thuốc của bệnh án (sp_TinhVienPhi).' : 'Chưa có lịch đã khám nào cần lập hóa đơn.'}</p></form>
+      <p class="hint">${free.length ? 'Phí khám lấy theo bác sĩ đã khám (sửa tại mục Bác sĩ). Tiền thuốc tự tính từ các đơn thuốc của bệnh án (sp_TinhVienPhi).' : 'Chưa có lịch đã khám nào cần lập hóa đơn.'}</p></form>
     <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Giờ khám</th><th>Bệnh nhân</th><th>Phí khám</th><th>Tiền thuốc</th><th>Tổng</th><th>Trạng thái</th><th></th></tr></thead>
-    <tbody id="tb">${hd.map(x => { const paid = x.trangthaithanhtoan === 'đã thanh toán'; return `<tr><td>${x.id}</td><td>${gio(x.ngaygio)}</td><td>${esc(x.benhnhan || '—')}</td><td>${money(x.phikham)}</td><td>${money(x.tienthuoc)}</td><td><b>${money(x.tongtien)}</b></td><td>${statusBadge(x.trangthaithanhtoan)}</td>
+    <tbody id="tb">${hd.map(x => { const paid = x.trangthaithanhtoan === 'đã thanh toán'; return `<tr><td>${x.id}</td><td>${gio(x.ngaygio)}</td><td><b>${esc(x.benhnhan || '—')}</b></td><td>${money(x.phikham)}</td><td>${money(x.tienthuoc)}</td><td><b>${money(x.tongtien)}</b></td><td>${statusBadge(x.trangthaithanhtoan)}</td>
       <td class="act"><button data-p="${x.lichkham_id}">In</button>${paid ? '' : `<button data-t="${x.lichkham_id}">Tính lại</button><button class="primary" data-pay="${x.id}">Thanh toán</button>`}</td></tr>`; }).join('') || '<tr class="empty"><td colspan="8">Chưa có hóa đơn nào.</td></tr>'}</tbody></table></div>`;
-  $('#f').onsubmit = safe(async e => { e.preventDefault(); await api('/hoadon', 'POST', Object.fromEntries(new FormData(e.target))); toast('Đã lập hóa đơn.'); route(); });
+  const sel = $('[name=lichkham_id]');
+  const pk = () => { const l = free.find(x => String(x.id) === sel.value); $('#pk').value = l ? money(l.phikham_bacsi) : ''; };
+  sel.onchange = pk; pk();
+  $('#f').onsubmit = safe(async e => { e.preventDefault(); await api('/hoadon', 'POST', { lichkham_id: sel.value }); toast('Đã lập hóa đơn.'); route(); });
   $('#tb').onclick = safe(async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.t) { await api(`/hoadon/${b.dataset.t}/tinh`, 'POST'); toast('Đã tính lại viện phí.'); route(); }
-    if (b.dataset.pay && confirm('Xác nhận hóa đơn đã thanh toán? Sau đó không thể sửa.')) { await api(`/hoadon/${b.dataset.pay}/thanhtoan`, 'POST'); toast('Đã thanh toán.'); route(); }
+    if (b.dataset.pay && await ask('Xác nhận thanh toán?', 'Hóa đơn đã thanh toán thì không thể sửa nữa.', 'Đã thanh toán', false)) { await api(`/hoadon/${b.dataset.pay}/thanhtoan`, 'POST'); toast('Đã thanh toán.'); route(); }
     if (b.dataset.p) {
       const x = await api('/hoadon/' + b.dataset.p);
       dialog(`<div class="invoice"><h3>Hóa đơn viện phí #${x.id}</h3><p class="hint">Bệnh nhân: ${esc(x.benhnhan || '—')} · Bác sĩ: ${esc(x.bacsi)} · ${gio(x.ngaygio)}</p>
@@ -372,19 +452,42 @@ async function vThongKe() {
     if (!rows.length) { $('#out').innerHTML = '<p class="hint">Không có hóa đơn đã thanh toán trong khoảng này.</p>'; return; }
     const max = Math.max(...rows.map(r => Number(r.doanh_thu)));
     const total = rows.reduce((s, r) => s + Number(r.doanh_thu), 0);
-    $('#out').innerHTML = `<p class="panel"><b>Tổng doanh thu:</b> ${money(total)} · ${rows.reduce((s, r) => s + Number(r.so_hoa_don), 0)} hóa đơn</p>
-      <div class="panel bars" style="padding:16px">${rows.map(r => `<div class="bar-row"><span>${esc(r.nhom)}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.max(2, Number(r.doanh_thu) / max * 100)}%"></span></span><b style="text-align:right">${money(r.doanh_thu)}</b></div>`).join('')}</div>
-      ${table([$('#kieu').value === 'bacsi' ? 'Bác sĩ' : 'Ngày', 'Số hóa đơn', 'Doanh thu'], rows.map(r => [esc(r.nhom), r.so_hoa_don, money(r.doanh_thu)]))}`;
+    const byDay = $('#kieu').value !== 'bacsi';
+    $('#out').innerHTML = `<div class="stats" style="margin-bottom:18px"><div class="stat"><span>Tổng doanh thu</span><b>${money(total)}</b></div><div class="stat"><span>Số hóa đơn</span><b>${rows.reduce((s, r) => s + Number(r.so_hoa_don), 0)}</b></div></div>
+      <div class="panel bars">${rows.map(r => `<div class="bar-row"><span>${esc(byDay ? ngay(r.nhom) : r.nhom)}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.max(2, Number(r.doanh_thu) / max * 100)}%"></span></span><b style="text-align:right">${money(r.doanh_thu)}</b></div>`).join('')}</div>
+      ${table([byDay ? 'Ngày' : 'Bác sĩ', 'Số hóa đơn', 'Doanh thu'], rows.map(r => [esc(byDay ? ngay(r.nhom) : r.nhom), r.so_hoa_don, money(r.doanh_thu)]))}`;
   });
   $('#go').onclick = run; run();
 }
 
 // ---- Điều hướng ----
-const routes = { tongquan: ['Tổng quan', vTongQuan], benhnhan: ['Bệnh nhân', vBenhNhan], lich: ['Đặt lịch khám', vLich], benhan: ['Bệnh án', vBenhAn], donthuoc: ['Đơn thuốc', vDonThuoc], hoadon: ['Hóa đơn', vHoaDon], kho: ['Kho thuốc', vKho], bacsi: ['Bác sĩ', vBacSi], thongke: ['Thống kê', vThongKe] };
-$('#nav').innerHTML = `<div class="brand">Phòng khám<small>Nhóm 4 – Cơ sở dữ liệu</small></div>` + Object.entries(routes).map(([k, [t]]) => `<button data-r="${k}">${t}</button>`).join('');
+const routes = { tongquan: ['Tổng quan', vTongQuan], lich: ['Lịch khám', vLich], benhnhan: ['Bệnh nhân', vBenhNhan], benhan: ['Bệnh án', vBenhAn], donthuoc: ['Đơn thuốc', vDonThuoc], hoadon: ['Hóa đơn', vHoaDon], kho: ['Kho thuốc', vKho], bacsi: ['Bác sĩ', vBacSi], thongke: ['Thống kê', vThongKe] };
+const groups = { tongquan: '', lich: 'Tiếp đón', benhan: 'Khám chữa bệnh', hoadon: 'Thu phí', kho: 'Danh mục' };
+const IC = {
+  tongquan: '<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
+  benhnhan: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  lich: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  benhan: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/>',
+  donthuoc: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"/>',
+  hoadon: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM8 8h8M8 12h8M8 16h5"/>',
+  kho: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/>',
+  bacsi: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+  thongke: '<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+};
+const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+$('#nav').innerHTML = `<div class="brand"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><div>Phòng khám đa khoa<small>Quản trị hệ thống</small></div></div>`
+  + Object.entries(routes).map(([k, [t]]) => (groups[k] ? `<div class="grp">${groups[k]}</div>` : '') + `<button data-r="${k}">${ico(k)}${t}</button>`).join('')
+  + `<button data-r="logout">${ico('logout')}Đăng xuất</button><div class="credit">Đồ án Nhóm 4 – Cơ sở dữ liệu</div>`;
 function route() {
+  if (location.hash === '#logout') { fetch(API + '/api/auth/dangxuat', { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN } }); sessionStorage.removeItem('adminToken'); TOKEN = null; location.hash = ''; }
+  if (!TOKEN) return loginView();
+  $('#nav').style.display = ''; document.body.style.gridTemplateColumns = '';
   const r = location.hash.slice(1) in routes ? location.hash.slice(1) : 'tongquan';
   $$('#nav button').forEach(b => b.dataset.r === r ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.title = routes[r][0] + ' – Quản lý phòng khám';
+  view.innerHTML = '<div class="skel" style="height:40px;width:220px"></div><div class="skel"></div><div class="skel" style="height:220px"></div>';
+  window.scrollTo(0, 0);
   safe(() => routes[r][1]())();
 }
 $('#nav').onclick = e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.r; };
